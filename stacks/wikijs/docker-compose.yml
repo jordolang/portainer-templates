@@ -1,0 +1,36 @@
+# ============================================================
+# Wiki.js — Modern wiki engine
+# Deploy to: /portainer/Files/AppData/Config/wikijs/
+# Access at: https://wiki.zanesville.online
+# ============================================================
+services:
+  wikijs:
+    image: ghcr.io/requarks/wiki:2
+    container_name: wikijs
+    restart: unless-stopped
+    environment:
+      DB_TYPE: "sqlite"
+      DB_FILEPATH: "/data/wiki.sqlite"
+    volumes:
+      - ./data:/data
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.wiki.rule=Host(`wiki.zanesville.online`)"
+      - "traefik.http.routers.wiki.entrypoints=https"
+      - "traefik.http.routers.wiki.tls=true"
+      - "traefik.http.routers.wiki.tls.certresolver=cloudflare"
+      - "traefik.http.routers.wiki.service=wiki"
+      - "traefik.http.services.wiki.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.wiki-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.wiki-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.wiki-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.wiki-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.wiki-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.wiki-headers.headers.stsSeconds=31536000"
+      - "traefik.http.routers.wiki.middlewares=wiki-headers"
+
+networks:
+  proxy:
+    external: true

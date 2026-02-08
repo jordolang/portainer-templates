@@ -1,0 +1,38 @@
+# ============================================================
+# Code Server — VS Code in the browser
+# Deploy to: /portainer/Files/AppData/Config/code-server/
+# Access at: https://code.zanesville.online
+# ============================================================
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: code-server
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+      DEFAULT_WORKSPACE: "/config/workspace"
+    volumes:
+      - ./config:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.code.rule=Host(`code.zanesville.online`)"
+      - "traefik.http.routers.code.entrypoints=https"
+      - "traefik.http.routers.code.tls=true"
+      - "traefik.http.routers.code.tls.certresolver=cloudflare"
+      - "traefik.http.routers.code.service=code"
+      - "traefik.http.services.code.loadbalancer.server.port=8443"
+      - "traefik.http.middlewares.code-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.code-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.code-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.code-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.code-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.code-headers.headers.stsSeconds=31536000"
+      - "traefik.http.routers.code.middlewares=code-headers"
+
+networks:
+  proxy:
+    external: true

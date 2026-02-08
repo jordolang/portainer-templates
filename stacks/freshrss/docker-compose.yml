@@ -1,0 +1,37 @@
+# ============================================================
+# FreshRSS — Self-hosted RSS feed reader
+# Deploy to: /portainer/Files/AppData/Config/freshrss/
+# Access at: https://rss.zanesville.online
+# ============================================================
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    environment:
+      TZ: "America/New_York"
+      CRON_MIN: "1,31"
+    volumes:
+      - ./data:/var/www/FreshRSS/data
+      - ./extensions:/var/www/FreshRSS/extensions
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.rss.rule=Host(`rss.zanesville.online`)"
+      - "traefik.http.routers.rss.entrypoints=https"
+      - "traefik.http.routers.rss.tls=true"
+      - "traefik.http.routers.rss.tls.certresolver=cloudflare"
+      - "traefik.http.routers.rss.service=rss"
+      - "traefik.http.services.rss.loadbalancer.server.port=80"
+      - "traefik.http.middlewares.rss-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.rss-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.rss-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.rss-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.rss-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.rss-headers.headers.stsSeconds=31536000"
+      - "traefik.http.routers.rss.middlewares=rss-headers"
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,215 @@
+{
+  "version": "2",
+  "templates": [
+    {
+      "type": 2,
+      "title": "Vaultwarden",
+      "name": "vaultwarden",
+      "description": "Bitwarden-compatible password manager. Pre-configured for vault.zanesville.online with security headers and signups disabled.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/vaultwarden/<br><b>Access:</b> https://vault.zanesville.online<br><br>Set ADMIN_TOKEN in a .env file for admin panel access.",
+      "categories": ["security", "password-manager"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/vaultwarden/vaultwarden/main/resources/vaultwarden-icon.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/vaultwarden/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Uptime Kuma",
+      "name": "uptime-kuma",
+      "description": "Self-hosted monitoring tool with notifications. Pre-configured for uptime.zanesville.online.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/uptime-kuma/<br><b>Access:</b> https://uptime.zanesville.online",
+      "categories": ["monitoring", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/public/icon.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/uptime-kuma/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Homepage",
+      "name": "homepage",
+      "description": "Modern dashboard for all self-hosted services. Pre-configured for home.zanesville.online with Docker socket access.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/homepage/<br><b>Access:</b> https://home.zanesville.online<br><br>Edit config files in ./config/ to add service widgets.",
+      "categories": ["dashboard", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/gethomepage/homepage/main/public/homepage.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/homepage/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Gitea",
+      "name": "gitea",
+      "description": "Lightweight self-hosted Git service with web UI. Pre-configured for git.zanesville.online with SSH on port 2222.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/gitea/<br><b>Access:</b> https://git.zanesville.online<br><b>SSH:</b> ssh://git.zanesville.online:2222",
+      "categories": ["development", "git"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/go-gitea/gitea/main/public/assets/img/gitea.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/gitea/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Nextcloud",
+      "name": "nextcloud",
+      "description": "Self-hosted cloud storage, calendar, contacts, and productivity suite. Pre-configured for cloud.zanesville.online with CalDAV/CardDAV redirects.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/nextcloud/<br><b>Access:</b> https://cloud.zanesville.online<br><br>First run will prompt for admin account creation.",
+      "categories": ["cloud", "storage", "productivity"],
+      "platform": "linux",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/6/60/Nextcloud_Logo.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/nextcloud/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "FileBrowser",
+      "name": "filebrowser",
+      "description": "Web-based file manager with upload, download, and sharing. Pre-configured for files.zanesville.online. Serves the entire filesystem.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/filebrowser/<br><b>Access:</b> https://files.zanesville.online<br><b>Default login:</b> admin / admin",
+      "categories": ["files", "storage", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/filebrowser/logo/master/icon_raw.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/filebrowser/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Code Server",
+      "name": "code-server",
+      "description": "VS Code in the browser via LinuxServer.io image. Pre-configured for code.zanesville.online.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/code-server/<br><b>Access:</b> https://code.zanesville.online<br><br>Password is set during first run in ./config/.",
+      "categories": ["development", "ide"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/code-server-logo.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/code-server/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Wiki.js",
+      "name": "wikijs",
+      "description": "Modern, powerful wiki engine with markdown support. Pre-configured for wiki.zanesville.online using SQLite.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/wikijs/<br><b>Access:</b> https://wiki.zanesville.online<br><br>First run will prompt for admin setup.",
+      "categories": ["wiki", "documentation"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/requarks/wiki/main/assets/svg/logo-wikijs.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/wikijs/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Ghost",
+      "name": "ghost",
+      "description": "Professional publishing and blogging platform. Pre-configured for blog.zanesville.online using SQLite.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/ghost/<br><b>Access:</b> https://blog.zanesville.online<br><b>Admin:</b> https://blog.zanesville.online/ghost/",
+      "categories": ["blog", "cms", "publishing"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/docker-library/docs/c5b6d94dc8f0557925ab37ca43141c0efc5cc363/ghost/logo.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/ghost/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "FreshRSS",
+      "name": "freshrss",
+      "description": "Self-hosted RSS feed aggregator. Pre-configured for rss.zanesville.online with auto-refresh every 30 minutes.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/freshrss/<br><b>Access:</b> https://rss.zanesville.online<br><br>First run will prompt for setup.",
+      "categories": ["rss", "news", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/FreshRSS/FreshRSS/edge/p/themes/icons/FreshRSS-logo.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/freshrss/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "BookStack",
+      "name": "bookstack",
+      "description": "Documentation and wiki platform with books/chapters/pages structure. Pre-configured for docs.zanesville.online with MariaDB.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/bookstack/<br><b>Access:</b> https://docs.zanesville.online<br><b>Default login:</b> admin@admin.com / password<br><br>⚠️ Change the DB passwords in the compose file before deploying.",
+      "categories": ["wiki", "documentation"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bookstack-logo.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/bookstack/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Planka",
+      "name": "planka",
+      "description": "Trello-like kanban project board. Pre-configured for board.zanesville.online.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/planka/<br><b>Access:</b> https://board.zanesville.online<br><br>⚠️ Change SECRET_KEY and admin credentials in the compose file before deploying.",
+      "categories": ["project-management", "productivity"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/plankanban/planka/master/client/public/logo192.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/planka/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "IT-Tools",
+      "name": "it-tools",
+      "description": "Collection of developer utilities — base64, UUID, hash generators, JSON formatter, and more. Pre-configured for tools.zanesville.online.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/it-tools/<br><b>Access:</b> https://tools.zanesville.online<br><br>No configuration needed — stateless app.",
+      "categories": ["development", "tools", "utilities"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/CorentinTh/it-tools/main/public/favicon.svg",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/it-tools/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Stirling PDF",
+      "name": "stirling-pdf",
+      "description": "All-in-one PDF toolkit — merge, split, convert, OCR, compress, and more. Pre-configured for pdf.zanesville.online.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/stirling-pdf/<br><b>Access:</b> https://pdf.zanesville.online<br><br>No login required by default.",
+      "categories": ["tools", "pdf", "utilities"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/stirling.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/stirling-pdf/docker-compose.yml"
+      }
+    },
+    {
+      "type": 2,
+      "title": "Speedtest Tracker",
+      "name": "speedtest",
+      "description": "Automated internet speed testing with historical graphs. Pre-configured for speed.zanesville.online using SQLite.",
+      "note": "<b>Deploy path:</b> /portainer/Files/AppData/Config/speedtest/<br><b>Access:</b> https://speed.zanesville.online",
+      "categories": ["monitoring", "network", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/speedtest-tracker-logo.png",
+      "repository": {
+        "url": "https://github.com/jordolang/portainer-templates",
+        "stackfile": "stacks/speedtest/docker-compose.yml"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# ============================================================
+# Homepage — Modern dashboard for self-hosted services
+# Deploy to: /portainer/Files/AppData/Config/homepage/
+# Access at: https://home.zanesville.online
+# ============================================================
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.home.rule=Host(`home.zanesville.online`)"
+      - "traefik.http.routers.home.entrypoints=https"
+      - "traefik.http.routers.home.tls=true"
+      - "traefik.http.routers.home.tls.certresolver=cloudflare"
+      - "traefik.http.routers.home.service=home"
+      - "traefik.http.services.home.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.home-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.home-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.home-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.home-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.home-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.home-headers.headers.stsSeconds=31536000"
+      - "traefik.http.routers.home.middlewares=home-headers"
+
+networks:
+  proxy:
+    external: true

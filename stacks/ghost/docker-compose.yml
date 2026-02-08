@@ -1,0 +1,38 @@
+# ============================================================
+# Ghost — Professional publishing platform
+# Deploy to: /portainer/Files/AppData/Config/ghost/
+# Access at: https://blog.zanesville.online
+# ============================================================
+services:
+  ghost:
+    image: ghost:5-alpine
+    container_name: ghost
+    restart: unless-stopped
+    environment:
+      NODE_ENV: "production"
+      url: "https://blog.zanesville.online"
+      database__client: "sqlite3"
+      database__connection__filename: "/var/lib/ghost/content/data/ghost.db"
+    volumes:
+      - ./content:/var/lib/ghost/content
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.blog.rule=Host(`blog.zanesville.online`)"
+      - "traefik.http.routers.blog.entrypoints=https"
+      - "traefik.http.routers.blog.tls=true"
+      - "traefik.http.routers.blog.tls.certresolver=cloudflare"
+      - "traefik.http.routers.blog.service=blog"
+      - "traefik.http.services.blog.loadbalancer.server.port=2368"
+      - "traefik.http.middlewares.blog-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.blog-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.blog-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.blog-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.blog-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.blog-headers.headers.stsSeconds=31536000"
+      - "traefik.http.routers.blog.middlewares=blog-headers"
+
+networks:
+  proxy:
+    external: true
